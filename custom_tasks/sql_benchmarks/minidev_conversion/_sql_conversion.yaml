@@ -1,0 +1,18 @@
+# BIRD Mini-Dev dialect conversion, 6 directions x 500 questions. Execution accuracy: rescore.py conversion.
+group: sql_conversion
+task:
+  - sql_conversion_sqlite2mysql
+  - sql_conversion_sqlite2postgresql
+  - sql_conversion_mysql2sqlite
+  - sql_conversion_mysql2postgresql
+  - sql_conversion_postgresql2sqlite
+  - sql_conversion_postgresql2mysql
+aggregate_metric_list:
+  - metric: sql_extracted
+    aggregation: mean
+    weight_by_size: true
+  - metric: missing
+    aggregation: mean
+    weight_by_size: true
+metadata:
+  version: 1.0

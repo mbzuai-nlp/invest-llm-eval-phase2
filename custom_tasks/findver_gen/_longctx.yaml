@@ -1,0 +1,2 @@
+# Long-context setting: full filing (~51K tokens median, ~82K max). Needs max_model_len >= 90K.
+process_docs: !function utils.process_docs_longctx

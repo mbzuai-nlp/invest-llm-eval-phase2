@@ -1,0 +1,2 @@
+# Oracle setting: gold evidence paragraphs only (~600 tokens median).
+process_docs: !function utils.process_docs_oracle

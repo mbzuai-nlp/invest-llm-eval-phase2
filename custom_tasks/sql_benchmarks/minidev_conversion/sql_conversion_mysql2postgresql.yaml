@@ -1,0 +1,4 @@
+include: _conversion_template_yaml
+task: sql_conversion_mysql2postgresql
+dataset_kwargs:
+  sqlb_direction: mysql2postgresql

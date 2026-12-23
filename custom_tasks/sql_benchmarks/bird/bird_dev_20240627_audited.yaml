@@ -1,0 +1,12 @@
+# Audited variant of bird_dev_20240627: the same task without the 447 items the benchmark audit did not find clean.
+# Drop list: bird_dev_20240627.audit_drops.txt (frozen, with its source and rule). Filter: audit_filter.py (identical copy).
+# Each doc keeps `orig_doc_id`, its doc_id in bird_dev_20240627, so results can be matched to the original task and the audit.
+include: bird_dev_20240627.yaml
+task: bird_dev_20240627_audited
+tag:
+  - investllm_phase2_audited
+process_docs: !function audit_filter.bird_dev_20240627
+metadata:
+  version: 1.0
+  audit_drops: bird_dev_20240627.audit_drops.txt
+  audit_source: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/audited/run2/bird.jsonl

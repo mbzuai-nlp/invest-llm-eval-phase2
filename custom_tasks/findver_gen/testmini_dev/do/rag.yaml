@@ -1,0 +1,12 @@
+include:
+  - ../../_do.yaml
+  - ../../_rag.yaml
+task: findver_rag_do_testmini
+tag:
+  - findver_testmini_dev
+  - findver_testmini_dev_do
+  - findver_gen_rag
+  - investllm_phase2
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/findver/prepared/testmini.jsonl

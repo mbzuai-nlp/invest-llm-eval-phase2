@@ -1,0 +1,7 @@
+process_results: !function utils.process_results_zeroshot
+generation_kwargs:
+  until: []  # stop only at EOS: the model generates its full answer
+  max_gen_toks: 8192
+  do_sample: false
+  temperature: 0.0
+doc_to_text: !function utils.doc_to_text_zeroshot

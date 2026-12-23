@@ -1,0 +1,2 @@
+# RAG setting (paper's main): top-10 paragraphs from text-embedding-3-large, pre-computed by the authors (~2.2K tokens median).
+process_docs: !function utils.process_docs_rag

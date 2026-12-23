@@ -1,0 +1,12 @@
+include:
+  - ../../_cot.yaml
+  - ../../_oracle.yaml
+task: findver_oracle_cot_testmini
+tag:
+  - findver_testmini_dev
+  - findver_testmini_dev_cot
+  - findver_gen_oracle
+  - investllm_phase2
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/findver/prepared/testmini.jsonl

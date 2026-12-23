@@ -1,0 +1,6 @@
+# BEAVER, all 7,978 questions (dw, dw_real, nova, neutron), gold tables only (official --gold_tables).
+# Execution accuracy: rescore.py beaver (see README).
+include: _beaver_template_yaml
+task: beaver_goldtables
+dataset_kwargs:
+  sqlb_config: goldtables

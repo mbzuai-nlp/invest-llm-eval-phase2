@@ -1,0 +1,49 @@
+include: _fire_base.yaml
+task: fire
+tag:
+  - investllm_phase2
+  - financial_relation_extraction
+# Number of few-shot examples (0-5) is in the function name: doc_to_text_joint_<k>shot.
+doc_to_text: !function utils.doc_to_text_joint_5shot
+doc_to_target: !function utils.doc_to_target_joint
+process_results: !function utils.process_results_joint
+metric_list:
+  # Headline: the paper's "Relation F1" (exact match: both entity texts, both
+  # entity types and the relation label). Micro over the 454 test sentences.
+  - metric: re_strict_f1
+    aggregation: !function utils.agg_f1
+    higher_is_better: true
+  - metric: re_strict_precision
+    aggregation: !function utils.agg_precision
+    higher_is_better: true
+  - metric: re_strict_recall
+    aggregation: !function utils.agg_recall
+    higher_is_better: true
+  # The paper's "Entity F1" (entity text + type).
+  - metric: ner_f1
+    aggregation: !function utils.agg_f1
+    higher_is_better: true
+  - metric: ner_precision
+    aggregation: !function utils.agg_precision
+    higher_is_better: true
+  - metric: ner_recall
+    aggregation: !function utils.agg_recall
+    higher_is_better: true
+  # Extra: relation F1 ignoring the entity types.
+  - metric: re_f1
+    aggregation: !function utils.agg_f1
+    higher_is_better: true
+  # Extra: mean F1 over the 18 relation / 13 entity types.
+  - metric: re_strict_macro_f1
+    aggregation: !function utils.agg_re_macro_f1
+    higher_is_better: true
+  - metric: ner_macro_f1
+    aggregation: !function utils.agg_ner_macro_f1
+    higher_is_better: true
+  - metric: parse_rate
+    aggregation: !function utils.agg_parse_rate
+    higher_is_better: true
+metadata:
+  version: 1.0
+  description: >-
+    Joint entity and relation extraction from one financial sentence, matched as text, with 5 few-shot examples. 454 test sentences. Headline re_strict_f1.

@@ -1,0 +1,4 @@
+include: _conversion_template_yaml
+task: sql_conversion_sqlite2mysql
+dataset_kwargs:
+  sqlb_direction: sqlite2mysql

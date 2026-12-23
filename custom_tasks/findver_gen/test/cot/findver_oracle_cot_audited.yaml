@@ -1,0 +1,12 @@
+# Audited variant of findver_oracle_cot: the same task without the 214 items the benchmark audit did not find clean.
+# Drop list: findver_oracle_cot.audit_drops.txt (frozen, with its source and rule). Filter: audit_filter.py (identical copy).
+# Each doc keeps `orig_doc_id`, its doc_id in findver_oracle_cot, so results can be matched to the original task and the audit.
+include: oracle.yaml
+task: findver_oracle_cot_audited
+tag:
+  - investllm_phase2_audited
+process_docs: !function audit_filter.findver_oracle_cot
+metadata:
+  version: 1.0
+  audit_drops: findver_oracle_cot.audit_drops.txt
+  audit_source: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/audited/run1/findver.jsonl

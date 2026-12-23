@@ -1,0 +1,48 @@
+include: _crab_base.yaml
+task: crab_multiclass
+tag:
+  - crab
+  - causal_reasoning
+# Official prompt: pairwise_bins_4_w_context (src/prompts.json)
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/crab/data/pairwise_causality.jsonl
+process_docs: !function utils.process_docs_multiclass
+metric_list:
+  - metric: macro_f1
+    aggregation: !function utils.agg_macro_f1
+    higher_is_better: true
+  - metric: accuracy
+    aggregation: !function utils.agg_accuracy
+    higher_is_better: true
+  - metric: coverage
+    aggregation: !function utils.agg_coverage
+    higher_is_better: true
+  - metric: f1_A
+    aggregation: !function utils.agg_f1_A
+    higher_is_better: true
+  - metric: f1_B
+    aggregation: !function utils.agg_f1_B
+    higher_is_better: true
+  - metric: f1_C
+    aggregation: !function utils.agg_f1_C
+    higher_is_better: true
+  - metric: f1_D
+    aggregation: !function utils.agg_f1_D
+    higher_is_better: true
+  - metric: macro_f1_in_doc
+    aggregation: !function utils.agg_macro_f1_in_doc
+    higher_is_better: true
+  - metric: macro_f1_cross_doc
+    aggregation: !function utils.agg_macro_f1_cross_doc
+    higher_is_better: true
+  - metric: lenient_macro_f1
+    aggregation: !function utils.agg_lenient_macro_f1
+    higher_is_better: true
+  - metric: lenient_coverage
+    aggregation: !function utils.agg_lenient_coverage
+    higher_is_better: true
+metadata:
+  version: 1.0
+  description: >-
+    Causal strength A/B/C/D in <Answer> tags (80-99 / 50-79 / 20-49 / 0-19). 2,730 pairs. Headline macro_f1.

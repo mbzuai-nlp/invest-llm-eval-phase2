@@ -1,0 +1,46 @@
+# Passage ranking: a claim + its 5 passages -> pick the most decision-grade passage.
+# 150 items. Paper's primary metric: decision-grade P@1 over all 150 claims.
+task: dg_evidence_rank
+tag:
+  - dg_evidence_750
+  - investllm_phase2
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/dg_evidence_750/data/pools.jsonl
+test_split: test
+output_type: generate_until
+doc_to_text: !function utils.doc_to_text_rank
+doc_to_target: !function utils.doc_to_target_rank
+process_results: !function utils.process_results_rank
+num_fewshot: 0
+generation_kwargs:
+  max_gen_toks: 1024
+  temperature: 0.0
+  do_sample: false
+  until:
+    - "<end_of_turn>"
+    - "<eos>"
+    - "</s>"
+    - "<|end_of_text|>"
+    - "<|eot_id|>"
+    - "<|endoftext|>"
+    - "<|im_end|>"
+
+metric_list:
+  - metric: dg_p1                # paper primary; ceiling 51.3 (only 77/150 pools have one)
+    aggregation: mean
+    higher_is_better: true
+  - metric: dg_p1_available      # same on the 77 pools with a decision-grade passage
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+  - metric: rel_p1               # picked passage is at least relevant
+    aggregation: mean
+    higher_is_better: true
+  - metric: invalid_rate
+    aggregation: mean
+    higher_is_better: false
+
+metadata:
+  version: 1.0

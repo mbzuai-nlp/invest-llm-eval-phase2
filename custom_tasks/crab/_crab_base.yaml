@@ -1,0 +1,25 @@
+# Shared settings for the CRAB official-setup tasks (see README.md).
+dataset_path: json
+dataset_name: null
+test_split: test
+output_type: generate_until
+num_fewshot: 0  # official prompts are zero-shot ("shot": "")
+# Official system message (prompts.json "instructions"), injected per doc by
+# process_docs. Run with --apply_chat_template so it is sent as a system message,
+# as in the official GPT-4 call. (Without a chat template lm-eval prepends it to
+# the question, which no official code path does.)
+description: "{{system_prompt}}"
+doc_to_text: !function utils.doc_to_text
+doc_to_target: !function utils.doc_to_target
+process_results: !function utils.process_results
+# Official GPT-4 call (src/*_causality.py): temperature 0.2, max_tokens 256,
+# frequency_penalty 0, no stop sequences. The paper (Sec. 5.1) states 256 tokens
+# and temperature 0.3; 0.3 is what the official GPT-3 call uses, while the
+# GPT-4 call (the paper's headline model) uses 0.2.
+generation_kwargs:
+  until: []
+  max_gen_toks: 256
+  do_sample: true
+  temperature: 0.2
+metadata:
+  version: 1.0

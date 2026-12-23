@@ -1,0 +1,15 @@
+# Chain-of-thought prompt (paper's main prompt). Instructions + document + statement in one user turn (see utils.py).
+include: _base.yaml
+doc_to_text: !function utils.doc_to_text_cot
+generation_kwargs:
+  max_gen_toks: 2048
+  temperature: 0.0
+  do_sample: false
+  until:
+    - "<end_of_turn>"
+    - "<eos>"
+    - "</s>"
+    - "<|end_of_text|>"
+    - "<|eot_id|>"
+    - "<|endoftext|>"
+    - "<|im_end|>"

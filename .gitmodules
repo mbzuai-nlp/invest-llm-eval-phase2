@@ -2,6 +2,3 @@
 	path = lm-evaluation-harness
 	url = https://github.com/ifm-ai/jais3-lm-evaluation-harness.git
 	branch = jais
-[submodule "mt-evaluation-harness"]
-	path = mt-evaluation-harness
-	url = https://github.com/ifm-ai/mt-evaluation-harness.git

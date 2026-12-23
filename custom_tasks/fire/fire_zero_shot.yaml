@@ -1,0 +1,11 @@
+include: fire.yaml
+task: fire_zero_shot
+# Not in the tags of fire.yaml, so --tasks financial_relation_extraction / investllm_phase2
+# run only the 5-shot fire task. Run this variant by its task name.
+tag: []
+# Number of few-shot examples (0-5) is in the function name: doc_to_text_joint_<k>shot.
+doc_to_text: !function utils.doc_to_text_joint_0shot
+metadata:
+  version: 1.0
+  description: >-
+    Joint entity and relation extraction from one financial sentence, matched as text, with 0 few-shot examples (fire uses 5). 454 test sentences. Headline re_strict_f1.

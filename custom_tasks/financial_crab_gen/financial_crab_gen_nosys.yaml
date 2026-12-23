@@ -1,0 +1,6 @@
+group: financial_crab_gen_nosys
+task:
+  - financial_crab_core_strength_gen_nosys
+  - financial_crab_cause_selection_gen_nosys
+metadata:
+  version: 1.0

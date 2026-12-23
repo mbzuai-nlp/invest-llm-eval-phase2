@@ -1,0 +1,27 @@
+# Shared settings of the sql_conversion_* tasks (no .yaml suffix: not a task itself).
+# Prompts are prepared by prepare_minidev.py; execution accuracy comes from rescore.py conversion.
+custom_dataset: !function utils.load
+test_split: test
+output_type: generate_until
+doc_to_text: prompt
+doc_to_target: gold_sql
+num_fewshot: 0
+generation_kwargs:
+  until:
+    - <end_of_turn>
+    - <eos>
+    - </s>
+    - <|end_of_text|>
+    - <|eot_id|>
+    - <|endoftext|>
+    - <|im_end|>
+process_results: !function utils.process_results
+metric_list:
+  - metric: sql_extracted
+    aggregation: mean
+    higher_is_better: true
+  - metric: missing
+    aggregation: mean
+    higher_is_better: false
+metadata:
+  version: 1.0

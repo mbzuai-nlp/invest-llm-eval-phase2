@@ -1,0 +1,21 @@
+# Shared settings for the FIRE tasks (see README.md).
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/fire/data/fire_test.json
+test_split: test
+output_type: generate_until
+# The prompt is ONE user message: instructions + few-shot examples + test sentence,
+# built by each task's doc_to_text. The examples are 5 fixed dev sentences
+# (utils.FEWSHOT_DEV_IDS); the number used is the k in doc_to_text_<kind>_<k>shot.
+# lm-eval's own few-shot is off on purpose (it would send the examples as separate
+# chat turns), so do not pass --num_fewshot.
+num_fewshot: 0
+generation_kwargs:
+  until: []
+  max_gen_toks: 16384
+  do_sample: false
+  temperature: 0.0
+metadata:
+  version: 1.0

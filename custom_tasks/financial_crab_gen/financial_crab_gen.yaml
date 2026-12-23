@@ -1,0 +1,7 @@
+group: financial_crab_gen
+task:
+  - financial_crab_core_strength_gen
+  - financial_crab_cause_selection_gen
+# No aggregate: the two subtasks report different metrics (macro_f1 vs accuracy).
+metadata:
+  version: 1.0

@@ -1,0 +1,43 @@
+# Shared config for all generative FinDVer tasks (not a task itself).
+dataset_path: json
+dataset_name: null
+test_split: test
+output_type: generate_until
+doc_to_target: !function utils.doc_to_target
+process_results: !function utils.process_results
+num_fewshot: 0
+
+metric_list:
+  # ---- Main metric (paper's "Average" column: accuracy pooled over all claims) ----
+  - metric: acc                # strict: unparseable output = wrong
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_paper          # paper protocol: unparseable output = coin flip (0.5)
+    aggregation: mean
+    higher_is_better: true
+  - metric: invalid_rate       # share of outputs with no readable label
+    aggregation: mean
+    higher_is_better: false
+  # ---- Per-skill accuracy (strict) ----
+  - metric: acc_ie             # FDV-IE: information extraction from text + tables
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+  - metric: acc_math           # FDV-MATH: numerical reasoning
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+  - metric: acc_know           # FDV-KNOW: knowledge-intensive reasoning
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+  # ---- Per-skill accuracy (paper protocol) ----
+  - metric: acc_paper_ie
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+  - metric: acc_paper_math
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+  - metric: acc_paper_know
+    aggregation: !function utils.mean_skip_none
+    higher_is_better: true
+
+metadata:
+  version: 1.0

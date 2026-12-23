@@ -1,0 +1,49 @@
+task: financial_crab_cause_selection_gen_nosys
+tag:
+  - financial_causal_reasoning
+  - financial_crab_optional  # not in investllm_phase2: all_pairs is ~23M prompt tokens, _nosys duplicates the main tasks
+
+# Financial CRAB dev-eval v1 (financial-crab-dev-eval-20261119-v1).
+# References are provisional dual-LLM consensus (Fable 5.1 + GPT-6 Astra), 0 human-verified.
+dataset_path: json
+dataset_name: null
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/financial_crab/questions/cause_selection.jsonl
+test_split: test
+process_docs: !function utils.process_docs_cause_selection
+
+# System prompt merged into the user turn (for templates without a system role).
+doc_to_text: !function utils.doc_to_text_nosys
+
+output_type: generate_until
+doc_to_target: !function utils.doc_to_target
+process_results: !function utils.process_results
+num_fewshot: 0
+generation_kwargs:
+  until: []  # stop at EOS only; reasoning is never cut by a content stop
+  max_gen_toks: 16384
+  do_sample: false
+  temperature: 0.0
+
+metric_list:
+  - metric: accuracy
+    aggregation: !function utils.agg_accuracy
+    higher_is_better: true
+  - metric: coverage
+    aggregation: !function utils.agg_coverage
+    higher_is_better: true
+  - metric: accuracy_all
+    aggregation: !function utils.agg_accuracy_all
+    higher_is_better: true
+  - metric: lenient_accuracy_all
+    aggregation: !function utils.agg_lenient_accuracy_all
+    higher_is_better: true
+  - metric: lenient_coverage
+    aggregation: !function utils.agg_lenient_coverage
+    higher_is_better: true
+
+metadata:
+  version: 1.0
+  description: >-
+    Pick the strongest of four candidate causes for a financial outcome, 29 items. Headline: accuracy (valid responses). Chance 0.25.

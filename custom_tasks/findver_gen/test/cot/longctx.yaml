@@ -1,0 +1,12 @@
+include:
+  - ../../_cot.yaml
+  - ../../_longctx.yaml
+task: findver_longctx_cot
+tag:
+  - findver_test
+  - findver_test_cot
+  - findver_gen_longctx
+  - investllm_phase2
+dataset_kwargs:
+  data_files:
+    test: /lustre/scratch/shared-folders/investllm-project/data/benchmarks/findver/prepared/test.jsonl

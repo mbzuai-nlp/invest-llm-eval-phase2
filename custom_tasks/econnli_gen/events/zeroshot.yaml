@@ -1,0 +1,9 @@
+include:
+  - ../_base.yaml
+  - ../_events.yaml
+  - ../_zeroshot.yaml
+task: econnli_zeroshot
+tag:
+  - econnli_gen
+  - econnli_events
+  - investllm_phase2

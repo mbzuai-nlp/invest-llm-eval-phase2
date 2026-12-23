@@ -1,0 +1,6 @@
+# BEAVER, all 7,978 questions (dw, dw_real, nova, neutron), setting 1 + domain knowledge + query decomposition (official setting 2).
+# Execution accuracy: rescore.py beaver (see README).
+include: _beaver_template_yaml
+task: beaver_setting2
+dataset_kwargs:
+  sqlb_config: setting2

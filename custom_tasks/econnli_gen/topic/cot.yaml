@@ -1,0 +1,9 @@
+include:
+  - ../_base.yaml
+  - ../_topic.yaml
+  - ../_cot.yaml
+task: econnli_topic_cot
+tag:
+  - econnli_gen
+  - econnli_topic
+  - investllm_phase2
